@@ -60,11 +60,7 @@ export default function App() {
           </div>
           <p className="status">
             <span className="dot" aria-hidden="true" />
-            <span>
-              Open to new roles · {profile.location}
-              <br />
-              {`Available from ${profile.availableFrom}`}
-            </span>
+            <span>Open to new roles · {profile.location}</span>
           </p>
           <nav aria-label="Sections">
             <ul>
@@ -123,8 +119,7 @@ export default function App() {
 
           <Section id="contact" title="Contact">
             <p>
-              I’m open to AI, backend and data engineering roles. My last working day is{" "}
-              {profile.lastDay}, with early release possible. The fastest way to reach me is{" "}
+              I’m open to AI, backend and data engineering roles. The fastest way to reach me is{" "}
               <a href={profile.emailHref}>{profile.email}</a>, or message me on{" "}
               <a href={profile.linkedin} {...ext}>LinkedIn</a>. My code is on{" "}
               <a href={profile.github} {...ext}>GitHub</a>.

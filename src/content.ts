@@ -14,8 +14,6 @@ export const profile = {
   resume: "/resume.pdf",
   email: "vivekc0679@gmail.com",
   emailHref: "mailto:vivekc0679@gmail.com",
-  availableFrom: "mid-January 2027",
-  lastDay: "15 January 2027",
   github: "https://github.com/vivekagent47",
   linkedin: "https://www.linkedin.com/in/itsvivekchauhan/",
 };

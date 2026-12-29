@@ -1,35 +1,75 @@
+import { useEffect, useState } from "react";
 import Mark from "./Mark";
 import { education, experience, profile, projects, skills } from "./content";
 
 const ext = { rel: "noopener noreferrer" };
 const featured = projects.filter((p) => p.featured);
 const earlier = projects.filter((p) => !p.featured);
+const NAV = [
+  ["about", "About"],
+  ["work", "Work"],
+  ["projects", "Projects"],
+  ["skills", "Skills"],
+  ["contact", "Contact"],
+] as const;
+
+// Highlights the nav item for the section crossing the middle of the viewport.
+function useActiveSection() {
+  const [active, setActive] = useState<string>("about");
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    NAV.forEach(([id]) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+  return active;
+}
 
 export default function App() {
+  const active = useActiveSection();
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
       <div className="page">
-        <header>
-          <Mark />
-          <h1>{profile.name}</h1>
-          <p className="muted">{profile.title}</p>
+        <header className="side">
+          <div>
+            <Mark />
+            <h1>{profile.name}</h1>
+            <p className="role">{profile.title}</p>
+            <p className="pitch muted">Currently at Streamingo.ai. Open to new roles.</p>
+            <nav aria-label="Sections">
+              <ul>
+                {NAV.map(([id, label]) => (
+                  <li key={id}>
+                    <a href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+          <p className="links">
+            <a href={`mailto:${profile.email}`}>Email</a>
+            <a href={profile.linkedin} {...ext}>LinkedIn</a>
+            <a href={profile.github} {...ext}>GitHub</a>
+            <a href={profile.resume}>Résumé</a>
+          </p>
         </header>
 
         <main id="main" tabIndex={-1}>
-          <section aria-label="About">
+          <Section id="about" title="About">
             {profile.about.map((para) => (
               <p key={para}>{para}</p>
             ))}
-            <p className="links">
-              <a href={`mailto:${profile.email}`}>Email</a>
-              <a href={profile.linkedin} {...ext}>LinkedIn</a>
-              <a href={profile.github} {...ext}>GitHub</a>
-              <a href={profile.resume}>Résumé</a>
-            </p>
-          </section>
+          </Section>
 
           <Section id="work" title="Work">
             {experience.map((job) => (
@@ -56,10 +96,9 @@ export default function App() {
                 <p>{s.items}</p>
               </Row>
             ))}
-          </Section>
-
-          <Section id="education" title="Education">
-            <p>{education}</p>
+            <Row label="Education">
+              <p>{education}</p>
+            </Row>
           </Section>
 
           <Section id="contact" title="Contact">
@@ -71,11 +110,11 @@ export default function App() {
               <a href={profile.instagram} {...ext}>Instagram</a>.
             </p>
           </Section>
-        </main>
 
-        <footer className="muted">
-          {profile.name} · {profile.location}
-        </footer>
+          <footer className="muted">
+            {profile.name} · {profile.location}
+          </footer>
+        </main>
       </div>
     </>
   );
@@ -93,7 +132,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="row">
-      <p className="label muted">{label}</p>
+      <p className="label">{label}</p>
       <div>{children}</div>
     </div>
   );
@@ -110,7 +149,7 @@ function ProjectRow({ project: p }: { project: (typeof projects)[number] }) {
       </h3>
       <div>
         <p>{p.blurb}</p>
-        <p className="muted small">{p.stack.join(" · ")}</p>
+        <p className="stack">{p.stack.join(" · ")}</p>
       </div>
     </div>
   );

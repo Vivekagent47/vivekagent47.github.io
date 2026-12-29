@@ -34,7 +34,7 @@ Replace the 2024 React 18 portfolio with a new site that serves job hunting (rec
 - `wrangler.jsonc` with `assets.directory = "./dist"`; deploy via `wrangler deploy` (or Pages: build `npm run build`, output `dist`).
 - Remove old deps, Sass, Tailwind, ESLint 8 config; old components deleted. Delete `public/` images; keep only `vc.ico`.
 - No images, no icons: plain underlined text links (owner chose editorial direction "A" after reviewing github.com/emmabostian/developer-portfolios, 2026-12-29).
-- Editorial look: system serif stack (Iowan/Charter/Georgia), one ~42rem column, first-person intro, Work/Projects/Skills as aligned label|content rows (no cards, pills, caps labels, or accent colour).
+- Layout/look (owner picked a mix of brittanychiang.com + taniarascia.com, 2026-12-29): on wide screens a sticky left panel (mark, name, role, one-line status, section nav with scroll-highlight, Email/LinkedIn/GitHub/Résumé) and scrolling content on the right; single column on phones with nav hidden. Warm cream / warm dark palette, bold system sans headings, monospace dates and stacks, one magenta link accent. Work/Projects/Skills as aligned label|content rows; no cards, pills or icons.
 - Code-drawn art is one small generated contour "mark" above the name (`Mark.tsx`, deterministic integer math, `aria-hidden`), not a full-page background.
 - Meta: title, description, Open Graph, canonical.
 

@@ -172,8 +172,8 @@ h1 {
 }
 
 .status {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  align-items: flex-start;
   gap: 0.6rem;
   margin-top: 1.75rem;
   font-size: 0.9rem;
@@ -181,6 +181,8 @@ h1 {
 }
 
 .dot {
+  flex: none;
+  margin-top: 0.55em;
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
@@ -342,4 +344,14 @@ footer {
 
 .nowrap {
   white-space: nowrap;
+}
+
+/* let grid children shrink so long strings wrap instead of widening the page */
+.page > *,
+.row > * {
+  min-width: 0;
+}
+
+a[href^="mailto:"] {
+  overflow-wrap: anywhere;
 }

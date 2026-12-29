@@ -13,11 +13,11 @@ export const profile = {
   ],
   resume: "/resume.pdf",
   email: "vivekc0679@gmail.com",
-  // Opens Gmail compose in the browser instead of the OS mail app.
-  emailHref: "https://mail.google.com/mail/?view=cm&fs=1&to=vivekc0679@gmail.com",
+  emailHref: "mailto:vivekc0679@gmail.com",
+  availableFrom: "mid-January 2027",
+  lastDay: "15 January 2027",
   github: "https://github.com/vivekagent47",
   linkedin: "https://www.linkedin.com/in/itsvivekchauhan/",
-  instagram: "https://www.instagram.com/itsag3nt47/",
 };
 
 export const experience: Job[] = [
@@ -28,6 +28,7 @@ export const experience: Job[] = [
     location: "Bangalore, India",
     bullets: [
       "Work with clients as a forward-deployed engineer: scope the problem with their team, then design and ship the solution end to end.",
+      "Built end-to-end software for our AI platform that analyzes human behavior in video, reducing manual processing time by 40%.",
       "Automated proof-of-concept model creation with a LangChain and LangGraph agent system that gathers training data, labels it with human-in-the-loop review, and trains models for inference.",
       "Cut data infrastructure cost by 80% with a real-time pipeline from MongoDB to BigQuery (Airbyte, Airflow, dbt) that turns raw and LLM output data into structured data models.",
       "Shipped an MCP server that brings Streamingo’s video and image anonymization into Claude and ChatGPT as a Claude plugin and an OpenAI app, now live with active users.",
@@ -73,6 +74,14 @@ export const projects: Project[] = [
     links: [{ label: "Source", href: "https://github.com/vivekagent47/batwara" }],
   },
   {
+    title: "Lusor Pinterest skill",
+    featured: true,
+    blurb:
+      "Agent skill for Lusor’s open-source phone-automation agent: navigation, search, save, share and comment flows for Pinterest on a real Android phone, with 4/4 passing agent runs and documented failure modes. Merged upstream.",
+    stack: ["Lusor", "Android", "AI agents"],
+    links: [{ label: "PR", href: "https://github.com/lusor-ai/lusor/pull/104" }],
+  },
+  {
     title: "Discount Cup",
     blurb:
       "Dynamic pricing that adjusts discounts to the purchasing power of each customer’s country, with customizable promo banners for storefronts.",
@@ -85,12 +94,6 @@ export const projects: Project[] = [
     stack: ["React", "Redux", "D3.js"],
     links: [{ label: "Source", href: "https://github.com/Vivekagent47/coviz" }],
   },
-  {
-    title: "Typer",
-    blurb: "Typing speed test with instant feedback on words per minute and accuracy.",
-    stack: ["jQuery", "HTML", "CSS"],
-    links: [{ label: "Live site", href: "https://vivekagent47.github.io/typingSpeed/" }],
-  },
 ];
 
 export const skills: { group: string; items: string }[] = [
@@ -100,7 +103,7 @@ export const skills: { group: string; items: string }[] = [
   { group: "Cloud & DevOps", items: "AWS (EC2, RDS, S3, Lambda, ECS), GCP, Docker, Kubernetes, Helm, GitHub Actions" },
   { group: "AI", items: "LangChain, LangGraph, MCP, RAG, AI Agents, Claude Code" },
   { group: "AI evals", items: "Langfuse, LangSmith — evals, tracing and monitoring for LLM apps" },
-  { group: "Frontend", items: "React, Angular, Vue.js" },
+  { group: "Frontend", items: "React, Next.js, TypeScript, GraphQL, TanStack Query, Angular, Vue.js" },
 ];
 
 export const education = {

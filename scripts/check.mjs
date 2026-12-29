@@ -22,8 +22,12 @@ const checks = [
     "Batwara",
     "Discount Cup",
     "Coviz",
-    "Typer",
-    'href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vivekc0679@gmail.com"',
+    "Lusor Pinterest skill",
+    "github.com/lusor-ai/lusor/pull/104",
+    "reducing manual processing time by 40%",
+    'href="mailto:vivekc0679@gmail.com"',
+    "Available from mid-January 2027",
+    "15 January 2027",
     "linkedin.com/in/itsvivekchauhan",
     "github.com/vivekagent47/dstream",
     "github.com/vivekagent47/batwara",
@@ -31,7 +35,19 @@ const checks = [
     'class="skip-link"',
   ].map((s) => [s, root.includes(s)]),
   ["no <img", !root.includes("<img")],
+  ["no Instagram", !root.includes("instagram.com")],
+  ["no Typer", !root.includes("Typer")],
+  ['canonical https://vivekchauhan.xyz/', html.includes('<link rel="canonical" href="https://vivekchauhan.xyz/"')],
+  ["og:image", html.includes('property="og:image" content="https://vivekchauhan.xyz/og.png"')],
+  ["twitter:card", html.includes('name="twitter:card" content="summary_large_image"')],
+  ["JSON-LD Person", /<script type="application\/ld\+json">[\s\S]*"@type":\s*"Person"/.test(html)],
+  ["dist/og.png exists", existsSync("dist/og.png")],
 ];
+
+// every external link carries rel="noopener noreferrer"
+for (const [tag] of root.matchAll(/<a\b[^>]*href="https?:[^"]*"[^>]*>/g)) {
+  if (!tag.includes('rel="noopener noreferrer"')) checks.push([`external link missing rel: ${tag}`, false]);
+}
 
 // icon-only links (no text once tags are stripped) need an aria-label
 for (const [, attrs, inner] of root.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {

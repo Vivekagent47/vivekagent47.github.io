@@ -57,7 +57,12 @@ export default function App() {
             </div>
           </div>
           <p className="status">
-            <span className="dot" aria-hidden="true" /> Open to new roles · {profile.location}
+            <span className="dot" aria-hidden="true" />
+            <span>
+              Open to new roles · {profile.location}
+              <br />
+              {`Available from ${profile.availableFrom}`}
+            </span>
           </p>
           <nav aria-label="Sections">
             <ul>
@@ -71,7 +76,7 @@ export default function App() {
             </ul>
           </nav>
           <ul className="links" aria-label="Contact and profiles">
-            <li><a href={profile.emailHref} {...ext}>Email</a></li>
+            <li><a href={profile.emailHref}>Email</a></li>
             <li><a href={profile.linkedin} {...ext}>LinkedIn</a></li>
             <li><a href={profile.github} {...ext}>GitHub</a></li>
             <li><a href={profile.resume}>Résumé</a></li>
@@ -123,11 +128,11 @@ export default function App() {
 
           <Section id="contact" title="Contact">
             <p>
-              I’m open to AI, backend and data engineering roles. The fastest way to reach me is{" "}
-              <a href={profile.emailHref} {...ext}>{profile.email}</a>, or message me on{" "}
-              <a href={profile.linkedin} {...ext}>LinkedIn</a>. I’m also on{" "}
-              <a href={profile.github} {...ext}>GitHub</a> and{" "}
-              <a href={profile.instagram} {...ext}>Instagram</a>.
+              I’m open to AI, backend and data engineering roles. My last working day is{" "}
+              {profile.lastDay}, with early release possible. The fastest way to reach me is{" "}
+              <a href={profile.emailHref}>{profile.email}</a>, or message me on{" "}
+              <a href={profile.linkedin} {...ext}>LinkedIn</a>. My code is on{" "}
+              <a href={profile.github} {...ext}>GitHub</a>.
             </p>
           </Section>
 

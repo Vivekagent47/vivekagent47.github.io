@@ -71,7 +71,7 @@ export default function App() {
             </ul>
           </nav>
           <ul className="links" aria-label="Contact and profiles">
-            <li><a href={`mailto:${profile.email}`}>Email</a></li>
+            <li><a href={profile.emailHref} {...ext}>Email</a></li>
             <li><a href={profile.linkedin} {...ext}>LinkedIn</a></li>
             <li><a href={profile.github} {...ext}>GitHub</a></li>
             <li><a href={profile.resume}>Résumé</a></li>
@@ -124,7 +124,7 @@ export default function App() {
           <Section id="contact" title="Contact">
             <p>
               I’m open to AI, backend and data engineering roles. The fastest way to reach me is{" "}
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>, or message me on{" "}
+              <a href={profile.emailHref} {...ext}>{profile.email}</a>, or message me on{" "}
               <a href={profile.linkedin} {...ext}>LinkedIn</a>. I’m also on{" "}
               <a href={profile.github} {...ext}>GitHub</a> and{" "}
               <a href={profile.instagram} {...ext}>Instagram</a>.

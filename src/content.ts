@@ -13,6 +13,8 @@ export const profile = {
   ],
   resume: "/resume.pdf",
   email: "vivekc0679@gmail.com",
+  // Opens Gmail compose in the browser instead of the OS mail app.
+  emailHref: "https://mail.google.com/mail/?view=cm&fs=1&to=vivekc0679@gmail.com",
   github: "https://github.com/vivekagent47",
   linkedin: "https://www.linkedin.com/in/itsvivekchauhan/",
   instagram: "https://www.instagram.com/itsag3nt47/",

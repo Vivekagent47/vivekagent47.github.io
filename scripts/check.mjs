@@ -24,7 +24,7 @@ const checks = [
     "Clear Mark",
     "Coviz",
     "Typer",
-    'href="mailto:vivekc0679@gmail.com"',
+    'href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vivekc0679@gmail.com"',
     "linkedin.com/in/itsvivekchauhan",
     "github.com/vivekagent47/dstream",
     "github.com/vivekagent47/batwara",

@@ -1,0 +1,106 @@
+export type Link = { label: string; href: string };
+export type Job = { role: string; company: string; period: string; location: string; bullets: string[] };
+export type Project = { title: string; blurb: string; stack: string[]; links: Link[]; featured?: boolean };
+
+export const profile = {
+  name: "Vivek Chauhan",
+  title: "Software Engineer — backend, data & AI",
+  location: "Gurugram, India",
+  about:
+    "I build backend systems, data pipelines, and AI tooling. At Streamingo.ai I work on Python microservices on AWS, real-time pipelines into BigQuery, and an MCP server that brings our video and image anonymization into Claude and ChatGPT. Before that I built CRM, messaging, and analytics products at Chatdaddy and Console.",
+  resume: "/resume.pdf",
+  email: "vivekc0679@gmail.com",
+  github: "https://github.com/vivekagent47",
+  linkedin: "https://www.linkedin.com/in/itsvivekchauhan/",
+  instagram: "https://www.instagram.com/vivek.agent47/",
+};
+
+export const experience: Job[] = [
+  {
+    role: "Software Engineer",
+    company: "Streamingo.ai",
+    period: "Jan 2025 – Present",
+    location: "Bangalore, India",
+    bullets: [
+      "Cut data infrastructure cost by 80% with a real-time pipeline from MongoDB to BigQuery (Airbyte, Airflow, dbt) that turns raw and LLM output data into structured data models.",
+      "Kept API responses under 1 second over about 1B BigQuery rows per project, powering interactive dashboards with client, date-range, and demographic filters.",
+      "Shipped an MCP server that brings Streamingo’s video and image anonymization into Claude and ChatGPT as a Claude plugin and an OpenAI app, now live with active users.",
+    ],
+  },
+  {
+    role: "Full-Stack Developer",
+    company: "Chatdaddy",
+    period: "Jul 2023 – Dec 2024",
+    location: "Hong Kong (Remote)",
+    bullets: [
+      "Supported about 10K businesses sending 100K messages a day across WhatsApp, email, SMS, Instagram, and Messenger by building a marketing CRM and journey builder in TypeScript, Node.js, and React.",
+      "Added WhatsApp-style full-text message search to the customer-support chat app using Elasticsearch.",
+    ],
+  },
+  {
+    role: "Full-Stack Developer",
+    company: "Console",
+    period: "Apr 2022 – Jun 2023",
+    location: "Gurugram, India",
+    bullets: [
+      "Built a Mixpanel-style analytics system ingesting about 50K events a day from clients’ Shopify and WooCommerce stores into ClickHouse, with dashboards to filter users by behavior.",
+      "Increased customer engagement by 20% by integrating WhatsApp and Facebook APIs into the platform.",
+    ],
+  },
+];
+
+export const projects: Project[] = [
+  {
+    title: "dstream",
+    featured: true,
+    blurb:
+      "Open-source webhook gateway in Go that sustained 1,000 req/s on a single laptop, using a Lua-atomic Redis queue for fair, at-least-once delivery per tenant. Rate limits, retries with dead-lettering, CEL filters, RBAC, and OIDC SSO make it safe for multi-tenant use.",
+    stack: ["Go", "PostgreSQL", "Redis", "React", "Kubernetes"],
+    links: [{ label: "Source", href: "https://github.com/vivekagent47/dstream" }],
+  },
+  {
+    title: "Batwara",
+    featured: true,
+    blurb:
+      "Open-source expense-splitting app with group and friend ledgers, four split modes, and money stored in integer minor units to avoid rounding errors. Its settlement engine applies payments to the oldest balances first, with auditable allocations.",
+    stack: ["TypeScript", "TanStack Start", "Drizzle ORM", "PostgreSQL"],
+    links: [{ label: "Source", href: "https://github.com/vivekagent47/batwara" }],
+  },
+  {
+    title: "Discount Cup",
+    blurb:
+      "Dynamic pricing that adjusts discounts to the purchasing power of each customer’s country, with customizable promo banners for storefronts.",
+    stack: ["Next.js", "Tailwind CSS", "REST API", "PostgreSQL"],
+    links: [{ label: "Live site", href: "https://discount-cup.vercel.app/" }],
+  },
+  {
+    title: "Clear Mark",
+    blurb:
+      "Plagiarism report that shows the share of copied content and highlights the flagged sections of a document.",
+    stack: ["Next.js", "Tailwind CSS", "REST API", "PostgreSQL"],
+    links: [{ label: "Live site", href: "https://clear-mark.vercel.app/" }],
+  },
+  {
+    title: "Coviz",
+    blurb: "COVID-19 tracker with real-time case updates and interactive visualizations of global and local trends.",
+    stack: ["React", "Redux", "D3.js"],
+    links: [{ label: "Live site", href: "https://vivekagent47coviz.netlify.app/" }],
+  },
+  {
+    title: "Typer",
+    blurb: "Typing speed test with instant feedback on words per minute and accuracy.",
+    stack: ["jQuery", "HTML", "CSS"],
+    links: [{ label: "Live site", href: "https://vivekagent47.github.io/typingSpeed/" }],
+  },
+];
+
+export const skills: { group: string; items: string }[] = [
+  { group: "Languages", items: "Python, Go, TypeScript, JavaScript, SQL" },
+  { group: "Backend", items: "FastAPI, Django, Node.js, NestJS, Express.js, Celery, RabbitMQ, REST APIs, Microservices" },
+  { group: "Data", items: "PostgreSQL, MongoDB, Redis, BigQuery, ClickHouse, Elasticsearch, Airflow, dbt, Airbyte" },
+  { group: "Cloud & DevOps", items: "AWS (EC2, RDS, S3, Lambda, ECS), GCP, Docker, Kubernetes, Helm, GitHub Actions" },
+  { group: "AI & Frontend", items: "LangChain, LangGraph, MCP, RAG, AI Agents, Claude Code, React, Angular, Vue.js" },
+];
+
+export const education =
+  "B.Tech in Computer Science, Dr. A.P.J. Abdul Kalam Technical University, 2018 – 2022, CGPA 8.20";

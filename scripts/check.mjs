@@ -14,7 +14,31 @@ const checks = [
   ["<main", html.includes("<main")],
   ["no user-scalable", !html.includes("user-scalable")],
   ["no phone number", !html.includes("8426848459")],
+  ...[
+    "Streamingo.ai",
+    "Chatdaddy",
+    "Console",
+    "dstream",
+    "Batwara",
+    "Discount Cup",
+    "Clear Mark",
+    "Coviz",
+    "Typer",
+    'href="mailto:vivekc0679@gmail.com"',
+    "linkedin.com/in/itsvivekchauhan",
+    "github.com/vivekagent47/dstream",
+    "github.com/vivekagent47/batwara",
+    "/resume.pdf",
+    'class="skip-link"',
+  ].map((s) => [s, root.includes(s)]),
+  ["no <img", !root.includes("<img")],
 ];
+
+// icon-only links (no text once tags are stripped) need an aria-label
+for (const [, attrs, inner] of root.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
+  if (!inner.replace(/<[^>]*>/g, "").trim() && !/aria-label="[^"]+"/.test(attrs))
+    checks.push([`icon-only link has aria-label: <a${attrs}>`, false]);
+}
 
 const failed = checks.filter(([, ok]) => !ok);
 if (failed.length) fail(failed.map(([n]) => n).join(", "));

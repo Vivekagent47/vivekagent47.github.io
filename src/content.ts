@@ -101,7 +101,7 @@ export const projects: Project[] = [
 export const skills: { group: string; items: string }[] = [
   { group: "Languages", items: "Python, Go, TypeScript, JavaScript, SQL" },
   { group: "Backend", items: "FastAPI, Django, Node.js, NestJS, Express.js, Celery, RabbitMQ, REST APIs, Microservices" },
-  { group: "Data", items: "PostgreSQL, MongoDB, Redis, BigQuery, ClickHouse, Elasticsearch, Airflow, dbt, Airbyte" },
+  { group: "Data", items: "PostgreSQL, MongoDB, Redis, Kafka, BigQuery, ClickHouse, Elasticsearch, Airflow, dbt, Airbyte" },
   { group: "Cloud & DevOps", items: "AWS (EC2, RDS, S3, Lambda, ECS), GCP, Docker, Kubernetes, Helm, GitHub Actions" },
   { group: "AI & Frontend", items: "LangChain, LangGraph, MCP, RAG, AI Agents, Claude Code, React, Angular, Vue.js" },
 ];

@@ -7,9 +7,9 @@ export const profile = {
   title: "AI, backend & data engineer",
   location: "Gurugram, India",
   about: [
-    "I’m a software engineer in Gurugram. At Streamingo.ai I work as a forward-deployed engineer: I sit with clients, understand the problem they actually have, and build the solution with them — lately that’s mostly AI agents, along with the backend services and data pipelines behind them.",
-    "Recent work includes a LangGraph agent system that builds proof-of-concept models end to end — gathering data, labeling it with human review and training it — a real-time pipeline into BigQuery that cut data infrastructure cost by 80%, and an MCP server that brings our video anonymization into Claude and ChatGPT.",
-    "Before that I built a marketing CRM at Chatdaddy and a product-analytics system at Console. On the side I build open-source tools: a webhook gateway in Go and an expense-splitting app in TypeScript.",
+    "I’m a software engineer with nearly five years of experience building AI agents, backend systems and data pipelines. At Streamingo.ai I work as a forward-deployed engineer: I sit with client teams, work out the problem they actually have, and build the solution with them.",
+    "Most of my recent work is AI in production: agents built with LangGraph, an MCP server that brings our product into Claude and ChatGPT, and the data pipelines behind them. Before that I built a marketing CRM used by about 10,000 businesses at Chatdaddy, and product analytics at Console. On the side I build open-source tools, including dstream, a webhook gateway in Go.",
+    "Debugging is my strongest skill. I trace problems to the root cause instead of patching symptoms. I build with Claude Code every day and review every change before it ships.",
   ],
   resume: "/resume.pdf",
   email: "vivekc0679@gmail.com",

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 let html = "";
 try {
@@ -39,6 +39,9 @@ for (const [, attrs, inner] of root.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
   if (!inner.replace(/<[^>]*>/g, "").trim() && !/aria-label="[^"]+"/.test(attrs))
     checks.push([`icon-only link has aria-label: <a${attrs}>`, false]);
 }
+
+if (!existsSync("dist/resume.pdf"))
+  checks.push(["dist/resume.pdf missing — add public/resume.pdf (phone-free copy)", false]);
 
 const failed = checks.filter(([, ok]) => !ok);
 if (failed.length) fail(failed.map(([n]) => n).join(", "));

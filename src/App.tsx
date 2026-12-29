@@ -164,9 +164,11 @@ function JobRow({ job }: { job: (typeof experience)[number] }) {
       <h3>
         {job.company} <span className="muted">· {job.role}</span>
       </h3>
-      {job.bullets.map((b) => (
-        <p key={b} className="detail">{b}</p>
-      ))}
+      <ul className="bullets">
+        {job.bullets.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
     </Row>
   );
 }

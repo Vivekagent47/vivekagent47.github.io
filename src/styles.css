@@ -355,3 +355,22 @@ footer {
 a[href^="mailto:"] {
   overflow-wrap: anywhere;
 }
+
+/* job highlights: real list, small accent bullet */
+.bullets {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.bullets li {
+  padding-left: 0.3rem;
+}
+
+.bullets li + li {
+  margin-top: 0.45rem;
+}
+
+.bullets li::marker {
+  color: var(--accent);
+}

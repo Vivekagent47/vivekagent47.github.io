@@ -40,10 +40,8 @@ export const experience: Job[] = [
     location: "Hong Kong (Remote)",
     bullets: [
       "Built a marketing CRM and visual journey builder (triggers, conditions, actions) in TypeScript, Node.js and React, used by about 10,000 businesses.",
-      "Delivered omnichannel marketing automation across WhatsApp, email, SMS, Instagram and Messenger, about 100K messages a day.",
-      "Built customer segmentation for targeted WhatsApp marketing campaigns.",
-      "Added WhatsApp-style full-text message search to the customer support chat app with Elasticsearch.",
-      "Owned root-cause debugging of production issues across front end and back end.",
+      "Delivered omnichannel marketing automation with customer segmentation across WhatsApp, email, SMS, Instagram and Messenger, sending about 100K messages a day.",
+      "Added WhatsApp-style full-text message search to the customer support chat app using Elasticsearch.",
     ],
   },
   {

@@ -41,7 +41,7 @@ const checks = [
   ["og:image", html.includes('property="og:image" content="https://vivekchauhan.dev/og.png"')],
   ["twitter:card", html.includes('name="twitter:card" content="summary_large_image"')],
   ["JSON-LD Person", /<script type="application\/ld\+json">[\s\S]*"@type":\s*"Person"/.test(html)],
-  ["dist/og.png exists", existsSync("dist/og.png")],
+  ...["og.png", "robots.txt", "sitemap.xml", "favicon.svg", "apple-touch-icon.png"].map((f) => [`dist/${f} exists`, existsSync(`dist/${f}`)]),
 ];
 
 // every external link carries rel="noopener noreferrer"

@@ -129,6 +129,8 @@ main {
 
   main {
     padding-top: 6rem;
+    /* room for the last short sections to reach the nav highlight line */
+    padding-bottom: 45vh;
   }
 
   /* the side panel already introduces the page; align the first paragraph with the name */
@@ -336,4 +338,8 @@ footer {
   .row {
     grid-template-columns: 1fr;
   }
+}
+
+.nowrap {
+  white-space: nowrap;
 }

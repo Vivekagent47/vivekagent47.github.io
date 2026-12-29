@@ -4,7 +4,7 @@ export type Project = { title: string; blurb: string; stack: string[]; links: Li
 
 export const profile = {
   name: "Vivek Chauhan",
-  title: "Software engineer · AI agents, backend & data",
+  title: "AI, backend & data engineer",
   location: "Gurugram, India",
   about: [
     "I’m a software engineer in Gurugram. At Streamingo.ai I work as a forward-deployed engineer: I sit with clients, understand the problem they actually have, and build the solution with them — lately that’s mostly AI agents, along with the backend services and data pipelines behind them.",
@@ -15,7 +15,7 @@ export const profile = {
   email: "vivekc0679@gmail.com",
   github: "https://github.com/vivekagent47",
   linkedin: "https://www.linkedin.com/in/itsvivekchauhan/",
-  instagram: "https://www.instagram.com/vivek.agent47/",
+  instagram: "https://www.instagram.com/itsag3nt47/",
 };
 
 export const experience: Job[] = [
@@ -106,5 +106,9 @@ export const skills: { group: string; items: string }[] = [
   { group: "AI & Frontend", items: "LangChain, LangGraph, MCP, RAG, AI Agents, Claude Code, React, Angular, Vue.js" },
 ];
 
-export const education =
-  "B.Tech in Computer Science, Dr. A.P.J. Abdul Kalam Technical University, 2018 – 2022, CGPA 8.20";
+export const education = {
+  degree: "B.Tech in Computer Science",
+  school: "Dr. A.P.J. Abdul Kalam Technical University",
+  period: "2018 – 2022",
+  note: "CGPA 8.20",
+};

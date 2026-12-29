@@ -10,6 +10,7 @@ const NAV = [
   ["work", "Work"],
   ["projects", "Projects"],
   ["skills", "Skills"],
+  ["education", "Education"],
   ["contact", "Contact"],
 ] as const;
 
@@ -109,14 +110,20 @@ export default function App() {
                 <p>{s.items}</p>
               </Row>
             ))}
-            <Row label="Education">
-              <p>{education}</p>
+          </Section>
+
+          <Section id="education" title="Education">
+            <Row label={education.period}>
+              <h3>{education.degree}</h3>
+              <p className="detail">
+                {education.school} · <span className="nowrap">{education.note}</span>
+              </p>
             </Row>
           </Section>
 
           <Section id="contact" title="Contact">
             <p>
-              I’m open to backend, data and AI engineering roles. The fastest way to reach me is{" "}
+              I’m open to AI, backend and data engineering roles. The fastest way to reach me is{" "}
               <a href={`mailto:${profile.email}`}>{profile.email}</a>, or message me on{" "}
               <a href={profile.linkedin} {...ext}>LinkedIn</a>. I’m also on{" "}
               <a href={profile.github} {...ext}>GitHub</a> and{" "}

@@ -33,8 +33,9 @@ Replace the 2024 React 18 portfolio with a new site that serves job hunting (rec
 - Build: `vite build` (client) + `vite build --ssr` for a server entry, then a small Node script prerenders `<App/>` into `dist/index.html`; client uses `hydrateRoot`.
 - `wrangler.jsonc` with `assets.directory = "./dist"`; deploy via `wrangler deploy` (or Pages: build `npm run build`, output `dist`).
 - Remove old deps, Sass, Tailwind, ESLint 8 config; old components deleted. Delete `public/` images; keep only `vc.ico`.
-- No images. Icons (GitHub, LinkedIn, email, résumé, external link) are inline SVG in one `Icon` component — no icon library.
-- Background: subtle abstract pattern drawn in code (inline SVG/CSS, deterministic, static), low contrast so text stays AA, `aria-hidden`.
+- No images, no icons: plain underlined text links (owner chose editorial direction "A" after reviewing github.com/emmabostian/developer-portfolios, 2026-12-29).
+- Editorial look: system serif stack (Iowan/Charter/Georgia), one ~42rem column, first-person intro, Work/Projects/Skills as aligned label|content rows (no cards, pills, caps labels, or accent colour).
+- Code-drawn art is one small generated contour "mark" above the name (`Mark.tsx`, deterministic integer math, `aria-hidden`), not a full-page background.
 - Meta: title, description, Open Graph, canonical.
 
 ## Left to the builder

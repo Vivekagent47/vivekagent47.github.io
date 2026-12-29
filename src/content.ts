@@ -6,8 +6,10 @@ export const profile = {
   name: "Vivek Chauhan",
   title: "Software Engineer — backend, data & AI",
   location: "Gurugram, India",
-  about:
-    "I build backend systems, data pipelines, and AI tooling. At Streamingo.ai I work on Python microservices on AWS, real-time pipelines into BigQuery, and an MCP server that brings our video and image anonymization into Claude and ChatGPT. Before that I built CRM, messaging, and analytics products at Chatdaddy and Console.",
+  about: [
+    "I’m a software engineer in Gurugram. I build backend systems, data pipelines and AI tooling — currently at Streamingo.ai, where I work on Python services on AWS, a real-time pipeline into BigQuery, and an MCP server that brings our video anonymization into Claude and ChatGPT.",
+    "Before that I built a marketing CRM at Chatdaddy and a product-analytics system at Console. On the side I build open-source tools: a webhook gateway in Go and an expense-splitting app in TypeScript.",
+  ],
   resume: "/resume.pdf",
   email: "vivekc0679@gmail.com",
   github: "https://github.com/vivekagent47",
@@ -19,7 +21,7 @@ export const experience: Job[] = [
   {
     role: "Software Engineer",
     company: "Streamingo.ai",
-    period: "Jan 2025 – Present",
+    period: "2025 – now",
     location: "Bangalore, India",
     bullets: [
       "Cut data infrastructure cost by 80% with a real-time pipeline from MongoDB to BigQuery (Airbyte, Airflow, dbt) that turns raw and LLM output data into structured data models.",
@@ -30,7 +32,7 @@ export const experience: Job[] = [
   {
     role: "Full-Stack Developer",
     company: "Chatdaddy",
-    period: "Jul 2023 – Dec 2024",
+    period: "2023 – 2024",
     location: "Hong Kong (Remote)",
     bullets: [
       "Supported about 10K businesses sending 100K messages a day across WhatsApp, email, SMS, Instagram, and Messenger by building a marketing CRM and journey builder in TypeScript, Node.js, and React.",
@@ -40,7 +42,7 @@ export const experience: Job[] = [
   {
     role: "Full-Stack Developer",
     company: "Console",
-    period: "Apr 2022 – Jun 2023",
+    period: "2022 – 2023",
     location: "Gurugram, India",
     bullets: [
       "Built a Mixpanel-style analytics system ingesting about 50K events a day from clients’ Shopify and WooCommerce stores into ClickHouse, with dashboards to filter users by behavior.",

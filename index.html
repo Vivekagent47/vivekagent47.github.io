@@ -1,27 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/vc.ico" />
-
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
-    />
-    <title>Portfolio | Vivek Chauhan</title>
-    <meta
-      name="description"
-      content="Explore my projects, skills, and professional journey. Available for new opportunities and collaborations."
-    />
-
-    <meta property="og:title" content="Portfolio | Vivek Chauhan" />
-    <meta
-      property="og:description"
-      content="Explore my projects, skills, and professional journey. Available for new opportunities and collaborations."
-    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/vc.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f7f3e8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1816" media="(prefers-color-scheme: dark)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vivek Chauhan, AI Engineer &amp; Backend Developer | Gurugram</title>
+    <meta name="description" content="Software engineer in Gurugram building AI agents (LangGraph, MCP), backend systems and real-time data pipelines (BigQuery, Airflow). Open to new roles." />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Vivek Chauhan" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Vivek Chauhan, AI Engineer &amp; Backend Developer | Gurugram" />
+    <meta property="og:description" content="Software engineer in Gurugram building AI agents (LangGraph, MCP), backend systems and real-time data pipelines (BigQuery, Airflow). Open to new roles." />
+    <meta property="og:url" content="https://vivekchauhan.dev/" />
+    <meta property="og:image" content="https://vivekchauhan.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vivek Chauhan — AI, backend &amp; data engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://vivekchauhan.dev/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Vivek Chauhan",
+        "jobTitle": "Software Engineer",
+        "url": "https://vivekchauhan.dev/",
+        "image": "https://vivekchauhan.dev/og.png",
+        "worksFor": { "@type": "Organization", "name": "Streamingo.ai" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Dr. A.P.J. Abdul Kalam Technical University" },
+        "knowsAbout": ["AI agents", "LangChain", "LangGraph", "Model Context Protocol", "Python", "Go", "TypeScript", "FastAPI", "BigQuery", "Airflow", "dbt", "Kafka", "PostgreSQL", "AWS"],
+        "address": { "@type": "PostalAddress", "addressLocality": "Gurugram", "addressCountry": "IN" },
+        "sameAs": ["https://www.linkedin.com/in/itsvivekchauhan", "https://github.com/vivekagent47"]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/entry-client.tsx"></script>
   </body>
 </html>

@@ -1,232 +1,186 @@
-import { ReactLenis } from "@studio-freight/react-lenis";
-import {
-  motion,
-  useInView,
-  useMotionValue,
-  useMotionValueEvent,
-  useScroll,
-  useTransform,
-} from "framer-motion";
-import { debounce } from "lodash";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import "./assets/globals.scss";
-import About from "./components/about";
-import Contact from "./components/contact";
-import BackgroundSVG from "./components/hero/BackgroundSVG";
-import Navbar from "./components/hero/Header";
-import Loader from "./components/Loader";
-import MouseGradient from "./components/MouseGradient";
-import Projects from "./components/projects";
-import SectionSpacer from "./components/SectionSpacer";
-import { useColorAnimation } from "./hooks/useColorAnimation";
-import { useIsTouchDevice } from "./hooks/useIsTouchDevice";
+import { useEffect, useState } from "react";
+import Mark from "./Mark";
+import { education, experience, profile, projects, skills } from "./content";
 
-function App() {
-  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-  const dimensionsRef = useRef({ width: 0, height: 0 });
-  const aboutRef = useRef<HTMLDivElement>(null);
-  const projectsRef = useRef<HTMLDivElement>(null);
-  const contactRef = useRef<HTMLDivElement>(null);
-  const isMobile = useMemo(() => window.innerWidth <= 768, []);
+const ext = { rel: "noopener noreferrer" };
+const jobs = experience.filter((j) => !j.intern);
+const internships = experience.filter((j) => j.intern);
+const featured = projects.filter((p) => p.featured);
+const earlier = projects.filter((p) => !p.featured);
+const NAV = [
+  ["about", "About"],
+  ["work", "Work"],
+  ["projects", "Projects"],
+  ["skills", "Skills"],
+  ["education", "Education"],
+  ["contact", "Contact"],
+] as const;
 
-  const isTouchDevice = useIsTouchDevice();
-
-  // ----- Dimension update ----- //
-  const updateDimensions = useCallback(
-    debounce(() => {
-      const newDimensions = {
-        width: window.innerWidth,
-        height: window.innerHeight,
-      };
-      dimensionsRef.current = newDimensions;
-      setDimensions(newDimensions);
-    }, 200),
-    []
-  );
-
+// Active nav item = last section whose top has passed 30% of the viewport
+// (or the last section once the page is scrolled to the bottom).
+function useActiveSection() {
+  const [active, setActive] = useState<string>("about");
   useEffect(() => {
-    updateDimensions();
-    window.addEventListener("resize", updateDimensions);
+    const update = () => {
+      const line = window.innerHeight * 0.3;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current: string = NAV[0][0];
+      for (const [id] of NAV) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(atBottom ? NAV[NAV.length - 1][0] : current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return active;
+}
 
-    return () => window.removeEventListener("resize", updateDimensions);
-  }, [updateDimensions]);
-
-  // ----- Scroll animations ----- //
-  const { scrollYProgress } = useScroll();
-  const backgroundGradient = useMotionValue(
-    "radial-gradient(circle, #111111 0%, #000000 65%)"
-  );
-  const textColor = useMotionValue("#FFFFFF");
-  const svgOpacity = useMotionValue(1);
-
-  const handleScroll = useCallback(
-    (latest: number) => {
-      requestAnimationFrame(() => {
-        const progress = !isMobile
-          ? Math.max(0, Math.min((latest - 0.1) / 0.1, 1))
-          : Math.max(0, Math.min((latest - 0.03) / 0.1, 1));
-
-        const startColor = [0, 0, 0];
-        const endColor = [255, 255, 255]; // #FFFFFF
-
-        const interpolateColor = (start: number[], end: number[]): string =>
-          start
-            .map((channel, i) =>
-              Math.round(channel + (end[i] - channel) * progress)
-            )
-            .join(", ");
-
-        const newGradient = `radial-gradient(circle, rgb(${interpolateColor(
-          [17, 17, 17],
-          endColor
-        )}) 0%, rgb(${interpolateColor(startColor, endColor)}) 65%)`;
-        backgroundGradient.set(newGradient);
-
-        if (progress < 0.1) {
-          document.body.style.backgroundColor = "#000000";
-          document.getElementById("root")!.style.backgroundColor = "#000000";
-          document.documentElement.style.backgroundColor = "#000000";
-        } else if (progress > 0.3) {
-          document.body.style.backgroundColor = "#ffffff";
-          document.getElementById("root")!.style.backgroundColor = "#ffffff";
-          document.documentElement.style.backgroundColor = "#ffffff";
-        }
-
-        const txtColor = `rgb(${255 - Math.round(255 * progress)}, ${
-          255 - Math.round(255 * progress)
-        }, ${255 - Math.round(255 * progress)})`;
-        textColor.set(txtColor);
-        const newOpacity = 1 - progress * 3;
-        svgOpacity.set(newOpacity);
-      });
-    },
-    [isMobile]
-  );
-
-  useMotionValueEvent(scrollYProgress, "change", handleScroll);
-
-  // ----- Color Animation ----- //
-  const { hue1, hue2 } = useColorAnimation();
-
-  // ----- Loading Animation ----- //
-  const [isLoading, setIsLoading] = useState(true);
-
-  const landingSectionVariants = {
-    hidden: { scale: 0.8, opacity: 0 },
-    visible: {
-      scale: 1,
-      opacity: 1,
-      transition: {
-        duration: 0.5,
-        ease: "easeOut",
-        when: "beforeChildren",
-        staggerChildren: 0.1,
-        delay: 0.5,
-      },
-    },
-  };
-
+export default function App() {
+  const active = useActiveSection();
   return (
-    <ReactLenis root>
-      <Loader onLoadingComplete={() => setIsLoading(false)} />
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <div className="page">
+        <header className="side">
+          <div className="id">
+            <Mark />
+            <div>
+              <h1>{profile.name}</h1>
+              <p className="role">{profile.title}</p>
+            </div>
+          </div>
+          <p className="status">
+            <span className="dot" aria-hidden="true" />
+            <span>Open to new roles · {profile.location}</span>
+          </p>
+          <nav aria-label="Sections">
+            <ul>
+              {NAV.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ul className="links" aria-label="Contact and profiles">
+            <li><a href={profile.emailHref}>Email</a></li>
+            <li><a href={profile.linkedin} {...ext}>LinkedIn</a></li>
+            <li><a href={profile.github} {...ext}>GitHub</a></li>
+            <li><a href={profile.resume}>Résumé</a></li>
+          </ul>
+        </header>
 
-      <div style={{ visibility: isLoading ? "hidden" : "visible" }}>
-        <MouseGradient isMobile={isMobile} />
-        <motion.div
-          style={{ background: backgroundGradient }}
-          className="w-screen overflow-hidden h-screen flex flex-col justify-center items-center "
-        >
-          <BackgroundSVG
-            width={dimensions.width}
-            height={dimensions.height}
-            isMobile={isMobile}
-            svgOpacity={svgOpacity}
-            isLoading={isLoading}
-          />
-          <Navbar />
-          <motion.div
-            initial="hidden"
-            animate={isLoading ? "hidden" : "visible"}
-            variants={landingSectionVariants}
-            className="flex justify-center items-center relative z-10 flex-col mt-8"
-          >
-            <motion.h1
-              className="md:text-[60px] max-sm:text-[10vw] sm:text-[10vw] max-sm:max-w-sm max-sm:leading-tight text-light khula-extrabold w-[732px] text-center leading-[85px]"
-              style={{
-                transform: isMobile
-                  ? "none"
-                  : useTransform(
-                      scrollYProgress,
-                      [0, 0.5],
-                      ["translateY(0px)", "translateY(-200px)"]
-                    ),
-                opacity: useTransform(scrollYProgress, [0, 0.3], [1, 0]),
-                textShadow: "0px 0px 6px rgba(255,255,255,0.25)",
-              }}
-            >
-              Transforming concepts into{" "}
-              <motion.span
-                style={{
-                  backgroundImage: useTransform(
-                    [hue1, hue2],
-                    ([h1, h2]) =>
-                      `linear-gradient(90deg, hsl(${h1}, 100%, 50%), hsl(${h2}, 100%, 50%))`
-                  ),
-                  backgroundClip: "text",
-                  WebkitBackgroundClip: "text",
-                  color: "transparent",
-                }}
-              >
-                scalable,
-              </motion.span>{" "}
-              applications.
-            </motion.h1>
-            {/* <motion.p
-              className="poppins-regular text-lg mt-4 max-w-[390px] text-gray-2 max-sm:text-[4vw] px-4 text-center leading-[123%]"
-              style={{
-                transform: isMobile
-                  ? "none"
-                  : useTransform(
-                      scrollYProgress,
-                      [0, 0.5],
-                      ["translateY(0px)", "translateY(-200px)"]
-                    ),
-                opacity: useTransform(scrollYProgress, [0, 0.3], [1, 0]),
-              }}
-            >
-              Innovative web developer crafting unique user experiences.
-            </motion.p> */}
-          </motion.div>
-        </motion.div>
-        <div ref={aboutRef} id="about">
-          <About
-            isAboutInView={useInView(aboutRef, { amount: 0.3 })}
-            backgroundGradient={backgroundGradient}
-          />
-        </div>
+        <main id="main" tabIndex={-1}>
+          <Section id="about" title="About">
+            {profile.about.map((para) => (
+              <p key={para}>{para}</p>
+            ))}
+          </Section>
 
-        <SectionSpacer height={300} backgroundGradient={backgroundGradient} />
+          <Section id="work" title="Work">
+            {jobs.map((job) => <JobRow key={job.company} job={job} />)}
+            <h3 className="subhead">Internships</h3>
+            {internships.map((job) => <JobRow key={job.company} job={job} />)}
+          </Section>
 
-        <div ref={projectsRef} id="projects" className="relative">
-          <Projects
-            isProjectsInView={useInView(projectsRef, {
-              amount: isTouchDevice ? 0.1 : 0.3,
-            })}
-            isMobile={isMobile}
-            backgroundGradient={backgroundGradient}
-          />
-        </div>
+          <Section id="projects" title="Projects">
+            {featured.map((p) => <ProjectRow key={p.title} project={p} />)}
+            <h3 className="subhead">Earlier</h3>
+            {earlier.map((p) => <ProjectRow key={p.title} project={p} />)}
+          </Section>
 
-        <div ref={contactRef} id="contact" className="relative">
-          <Contact
-            isContactInView={useInView(contactRef, { amount: 0.5 })}
-            isMobile={isMobile}
-            backgroundGradient={backgroundGradient}
-          />
-        </div>
+          <Section id="skills" title="Skills">
+            {skills.map((s) => (
+              <Row key={s.group} label={s.group}>
+                <p>{s.items}</p>
+              </Row>
+            ))}
+          </Section>
+
+          <Section id="education" title="Education">
+            <Row label={education.period}>
+              <h3>{education.degree}</h3>
+              <p className="detail">
+                {education.school} · <span className="nowrap">{education.note}</span>
+              </p>
+            </Row>
+          </Section>
+
+          <Section id="contact" title="Contact">
+            <p>
+              I’m open to AI, backend and data engineering roles. The fastest way to reach me is{" "}
+              <a href={profile.emailHref}>{profile.email}</a>, or message me on{" "}
+              <a href={profile.linkedin} {...ext}>LinkedIn</a>. My code is on{" "}
+              <a href={profile.github} {...ext}>GitHub</a>.
+            </p>
+          </Section>
+
+          <footer className="muted">
+            {profile.name} · {profile.location}
+          </footer>
+        </main>
       </div>
-    </ReactLenis>
+    </>
   );
 }
 
-export default App;
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-h`}>
+      <h2 id={`${id}-h`}>{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="row">
+      <p className="label">{label}</p>
+      <div>{children}</div>
+    </div>
+  );
+}
+
+function JobRow({ job }: { job: (typeof experience)[number] }) {
+  return (
+    <Row label={job.period}>
+      <h3>
+        {job.company} <span className="muted">· {job.role}</span>
+      </h3>
+      <ul className="bullets">
+        {job.bullets.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
+    </Row>
+  );
+}
+
+function ProjectRow({ project: p }: { project: (typeof projects)[number] }) {
+  const link = p.links[0];
+  return (
+    <div className="row">
+      <h3 className="label">
+        <a href={link.href} {...ext}>
+          {p.title}&nbsp;<span aria-hidden="true">↗</span>
+        </a>
+      </h3>
+      <div>
+        <p>{p.blurb}</p>
+        <p className="stack">{p.stack.join(" · ")}</p>
+      </div>
+    </div>
+  );
+}

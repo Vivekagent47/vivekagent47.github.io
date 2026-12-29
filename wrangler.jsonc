@@ -1,0 +1,8 @@
+{
+  "name": "vivek-portfolio",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist" },
+  // enables per-branch preview URLs for non-production branches (Workers Builds runs `wrangler preview`)
+  "previews": {}
+}

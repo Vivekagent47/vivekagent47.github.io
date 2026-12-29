@@ -27,13 +27,10 @@ export const experience: Job[] = [
     period: "2025 – now",
     location: "Bangalore, India",
     bullets: [
-      "Work as a forward-deployed engineer: scope AI and data problems with client teams, then design and ship end-to-end solutions for them.",
-      "Built an AI agent system with LangChain and LangGraph that automates proof-of-concept model creation: data gathering, human-in-the-loop labelling, and model fine-tuning for inference.",
       "Built and shipped an MCP (Model Context Protocol) server that brings Streamingo’s video and image anonymization into Claude and ChatGPT as a Claude plugin and an OpenAI app, live with active users.",
-      "Cut data infrastructure cost by 80% with a real-time data pipeline from MongoDB to BigQuery using Airbyte, Airflow and dbt, turning raw and LLM output into structured data models.",
-      "Built analytics dashboards with configurable metrics for customer reporting on the pipeline’s data models.",
+      "Working with client teams as a forward-deployed engineer, built a LangChain and LangGraph agent system that automates proof-of-concept model creation: data gathering, human-in-the-loop labelling, and model fine-tuning.",
+      "Cut data infrastructure cost by 80% with a real-time MongoDB-to-BigQuery pipeline (Airbyte, Airflow, dbt) that turns raw and LLM output into data models powering customer analytics dashboards.",
       "Built end-to-end software for an AI video analytics platform that analyses human behaviour in video, reducing manual processing time by 40%.",
-      "Develop daily with Claude Code (agentic coding), with every change reviewed before merging.",
     ],
   },
   {

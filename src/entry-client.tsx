@@ -1,4 +1,7 @@
-import { hydrateRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 
-hydrateRoot(document.getElementById("root")!, <App />);
+const root = document.getElementById("root")!;
+// prerendered build has element children; dev only has the <!--app--> comment
+if (root.firstElementChild) hydrateRoot(root, <App />);
+else createRoot(root).render(<App />);

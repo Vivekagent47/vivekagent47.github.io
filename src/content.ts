@@ -77,20 +77,13 @@ export const projects: Project[] = [
     blurb:
       "Dynamic pricing that adjusts discounts to the purchasing power of each customer’s country, with customizable promo banners for storefronts.",
     stack: ["Next.js", "Tailwind CSS", "REST API", "PostgreSQL"],
-    links: [{ label: "Live site", href: "https://discount-cup.vercel.app/" }],
-  },
-  {
-    title: "Clear Mark",
-    blurb:
-      "Plagiarism report that shows the share of copied content and highlights the flagged sections of a document.",
-    stack: ["Next.js", "Tailwind CSS", "REST API", "PostgreSQL"],
-    links: [{ label: "Live site", href: "https://clear-mark.vercel.app/" }],
+    links: [{ label: "Source", href: "https://github.com/Vivekagent47/discount-cup" }],
   },
   {
     title: "Coviz",
     blurb: "COVID-19 tracker with real-time case updates and interactive visualizations of global and local trends.",
     stack: ["React", "Redux", "D3.js"],
-    links: [{ label: "Live site", href: "https://vivekagent47coviz.netlify.app/" }],
+    links: [{ label: "Source", href: "https://github.com/Vivekagent47/coviz" }],
   },
   {
     title: "Typer",

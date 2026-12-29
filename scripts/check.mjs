@@ -21,7 +21,6 @@ const checks = [
     "dstream",
     "Batwara",
     "Discount Cup",
-    "Clear Mark",
     "Coviz",
     "Typer",
     'href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vivekc0679@gmail.com"',

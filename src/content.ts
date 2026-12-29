@@ -4,7 +4,7 @@ export type Project = { title: string; blurb: string; stack: string[]; links: Li
 
 export const profile = {
   name: "Vivek Chauhan",
-  title: "Software Engineer — backend, data & AI",
+  title: "Software engineer · backend, data & AI",
   location: "Gurugram, India",
   about: [
     "I’m a software engineer in Gurugram. I build backend systems, data pipelines and AI tooling — currently at Streamingo.ai, where I work on Python services on AWS, a real-time pipeline into BigQuery, and an MCP server that brings our video anonymization into Claude and ChatGPT.",

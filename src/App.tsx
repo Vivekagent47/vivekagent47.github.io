@@ -13,19 +13,28 @@ const NAV = [
   ["contact", "Contact"],
 ] as const;
 
-// Highlights the nav item for the section crossing the middle of the viewport.
+// Active nav item = last section whose top has passed 30% of the viewport
+// (or the last section once the page is scrolled to the bottom).
 function useActiveSection() {
   const [active, setActive] = useState<string>("about");
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    NAV.forEach(([id]) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
+    const update = () => {
+      const line = window.innerHeight * 0.3;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current: string = NAV[0][0];
+      for (const [id] of NAV) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(atBottom ? NAV[NAV.length - 1][0] : current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
   return active;
 }
@@ -39,29 +48,33 @@ export default function App() {
       </a>
       <div className="page">
         <header className="side">
-          <div>
+          <div className="id">
             <Mark />
-            <h1>{profile.name}</h1>
-            <p className="role">{profile.title}</p>
-            <p className="pitch muted">Currently at Streamingo.ai. Open to new roles.</p>
-            <nav aria-label="Sections">
-              <ul>
-                {NAV.map(([id, label]) => (
-                  <li key={id}>
-                    <a href={`#${id}`} aria-current={active === id ? "location" : undefined}>
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <div>
+              <h1>{profile.name}</h1>
+              <p className="role">{profile.title}</p>
+            </div>
           </div>
-          <p className="links">
-            <a href={`mailto:${profile.email}`}>Email</a>
-            <a href={profile.linkedin} {...ext}>LinkedIn</a>
-            <a href={profile.github} {...ext}>GitHub</a>
-            <a href={profile.resume}>Résumé</a>
+          <p className="status">
+            <span className="dot" aria-hidden="true" /> Open to new roles · {profile.location}
           </p>
+          <nav aria-label="Sections">
+            <ul>
+              {NAV.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ul className="links" aria-label="Contact and profiles">
+            <li><a href={`mailto:${profile.email}`}>Email</a></li>
+            <li><a href={profile.linkedin} {...ext}>LinkedIn</a></li>
+            <li><a href={profile.github} {...ext}>GitHub</a></li>
+            <li><a href={profile.resume}>Résumé</a></li>
+          </ul>
         </header>
 
         <main id="main" tabIndex={-1}>

@@ -3,6 +3,8 @@ import Mark from "./Mark";
 import { education, experience, profile, projects, skills } from "./content";
 
 const ext = { rel: "noopener noreferrer" };
+const jobs = experience.filter((j) => !j.intern);
+const internships = experience.filter((j) => j.intern);
 const featured = projects.filter((p) => p.featured);
 const earlier = projects.filter((p) => !p.featured);
 const NAV = [
@@ -91,16 +93,9 @@ export default function App() {
           </Section>
 
           <Section id="work" title="Work">
-            {experience.map((job) => (
-              <Row key={job.company} label={job.period}>
-                <h3>
-                  {job.company} <span className="muted">· {job.role}</span>
-                </h3>
-                {job.bullets.map((b) => (
-                  <p key={b} className="detail">{b}</p>
-                ))}
-              </Row>
-            ))}
+            {jobs.map((job) => <JobRow key={job.company} job={job} />)}
+            <h3 className="subhead">Internships</h3>
+            {internships.map((job) => <JobRow key={job.company} job={job} />)}
           </Section>
 
           <Section id="projects" title="Projects">
@@ -160,6 +155,19 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
       <p className="label">{label}</p>
       <div>{children}</div>
     </div>
+  );
+}
+
+function JobRow({ job }: { job: (typeof experience)[number] }) {
+  return (
+    <Row label={job.period}>
+      <h3>
+        {job.company} <span className="muted">· {job.role}</span>
+      </h3>
+      {job.bullets.map((b) => (
+        <p key={b} className="detail">{b}</p>
+      ))}
+    </Row>
   );
 }
 

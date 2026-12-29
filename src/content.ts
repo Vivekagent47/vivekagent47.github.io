@@ -4,10 +4,11 @@ export type Project = { title: string; blurb: string; stack: string[]; links: Li
 
 export const profile = {
   name: "Vivek Chauhan",
-  title: "Software engineer · backend, data & AI",
+  title: "Software engineer · AI agents, backend & data",
   location: "Gurugram, India",
   about: [
-    "I’m a software engineer in Gurugram. I build backend systems, data pipelines and AI tooling — currently at Streamingo.ai, where I work on Python services on AWS, a real-time pipeline into BigQuery, and an MCP server that brings our video anonymization into Claude and ChatGPT.",
+    "I’m a software engineer in Gurugram. At Streamingo.ai I work as a forward-deployed engineer: I sit with clients, understand the problem they actually have, and build the solution with them — lately that’s mostly AI agents, along with the backend services and data pipelines behind them.",
+    "Recent work includes a LangGraph agent system that builds proof-of-concept models end to end — gathering data, labeling it with human review and training it — a real-time pipeline into BigQuery that cut data infrastructure cost by 80%, and an MCP server that brings our video anonymization into Claude and ChatGPT.",
     "Before that I built a marketing CRM at Chatdaddy and a product-analytics system at Console. On the side I build open-source tools: a webhook gateway in Go and an expense-splitting app in TypeScript.",
   ],
   resume: "/resume.pdf",
@@ -24,8 +25,9 @@ export const experience: Job[] = [
     period: "2025 – now",
     location: "Bangalore, India",
     bullets: [
+      "Work with clients as a forward-deployed engineer: scope the problem with their team, then design and ship the solution end to end.",
+      "Automated proof-of-concept model creation with a LangChain and LangGraph agent system that gathers training data, labels it with human-in-the-loop review, and trains models for inference.",
       "Cut data infrastructure cost by 80% with a real-time pipeline from MongoDB to BigQuery (Airbyte, Airflow, dbt) that turns raw and LLM output data into structured data models.",
-      "Kept API responses under 1 second over about 1B BigQuery rows per project, powering interactive dashboards with client, date-range, and demographic filters.",
       "Shipped an MCP server that brings Streamingo’s video and image anonymization into Claude and ChatGPT as a Claude plugin and an OpenAI app, now live with active users.",
     ],
   },

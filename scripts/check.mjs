@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 let html = "";
 try {
@@ -42,6 +42,30 @@ const checks = [
   ["JSON-LD Person", /<script type="application\/ld\+json">[\s\S]*"@type":\s*"Person"/.test(html)],
   ...["og.png", "robots.txt", "sitemap.xml", "favicon.svg", "apple-touch-icon.png"].map((f) => [`dist/${f} exists`, existsSync(`dist/${f}`)]),
 ];
+
+// blog: every post is prerendered with its own head, listed on /blog/ and in the sitemap
+const sitemap = existsSync("dist/sitemap.xml") ? readFileSync("dist/sitemap.xml", "utf8") : "";
+const slugs = readdirSync("src/posts", { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+const blogIndex = existsSync("dist/blog/index.html") ? readFileSync("dist/blog/index.html", "utf8") : "";
+checks.push(["dist/blog/index.html exists", !!blogIndex]);
+checks.push(["blog index canonical", blogIndex.includes('<link rel="canonical" href="https://vivekchauhan.dev/blog/"')]);
+checks.push(["dist/404.html exists", existsSync("dist/404.html")]);
+checks.push(["homepage Writing section", root.includes('id="writing"')]);
+checks.push(["sitemap has /blog/", sitemap.includes("<loc>https://vivekchauhan.dev/blog/</loc>")]);
+for (const slug of slugs) {
+  const path = `/blog/${slug}/`;
+  const file = `dist${path}index.html`;
+  const page = existsSync(file) ? readFileSync(file, "utf8") : "";
+  checks.push(
+    [`${path} prerendered`, !!page],
+    [`${path} canonical`, page.includes(`<link rel="canonical" href="https://vivekchauhan.dev${path}"`)],
+    [`${path} BlogPosting JSON-LD`, page.includes('"@type":"BlogPosting"')],
+    [`${path} single h1`, (page.match(/<h1[\s>]/g) || []).length === 1],
+    [`${path} body rendered`, page.includes('class="prose"') && page.length > 5000],
+    [`${path} on /blog/`, blogIndex.includes(`href="${path}"`)],
+    [`${path} in sitemap`, sitemap.includes(`<loc>https://vivekchauhan.dev${path}</loc>`)],
+  );
+}
 
 // every external link carries rel="noopener noreferrer"
 for (const [tag] of root.matchAll(/<a\b[^>]*href="https?:[^"]*"[^>]*>/g)) {

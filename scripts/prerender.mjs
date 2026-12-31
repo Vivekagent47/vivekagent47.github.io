@@ -1,11 +1,19 @@
-import { readFileSync, writeFileSync, rmSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { resolve } from "node:path";
 
-const { render } = await import(pathToFileURL(resolve("dist-ssr/entry-server.js")).href);
+const { pages } = await import(pathToFileURL(resolve("dist-ssr/entry-server.js")).href);
 const template = readFileSync("dist/index.html", "utf8");
-if (!template.includes("<!--app-->")) throw new Error("dist/index.html is missing the <!--app--> marker");
-const html = await render();
-// replacer function: a string replacement would interpret `$&`, `$1` etc. in the HTML
-writeFileSync("dist/index.html", template.replace("<!--app-->", () => html));
+for (const marker of ["<!--app-->", "<!--page-head-->", "<!--/page-head-->"])
+  if (!template.includes(marker)) throw new Error(`dist/index.html is missing the ${marker} marker`);
+
+// replacer functions: a string replacement would interpret `$&`, `$1` etc. in the HTML
+for (const page of await pages()) {
+  let html = template.replace("<!--app-->", () => page.html);
+  if (page.head) html = html.replace(/<!--page-head-->[\s\S]*<!--\/page-head-->/, () => page.head);
+  const file = `dist/${page.file}`;
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, html);
+}
+
 rmSync("dist-ssr", { recursive: true, force: true });

@@ -1,0 +1,60 @@
+// Per-page <head> data. The prerender writes it into each static HTML file;
+// usePageHead keeps title/description/canonical right during client-side navigation.
+import { useEffect } from "react";
+
+export const SITE = "https://vivekchauhan.dev";
+const author = { "@type": "Person", name: "Vivek Chauhan", url: SITE + "/" };
+
+export type PageHead = {
+  title: string;
+  description: string;
+  path: string;
+  type: "website" | "article" | "profile";
+  jsonLd?: object;
+};
+
+export const homeHead: PageHead = {
+  title: "Vivek Chauhan, AI Engineer & Backend Developer | Gurugram",
+  description:
+    "Software engineer in Gurugram building AI agents (LangGraph, MCP), backend systems and real-time data pipelines (BigQuery, Airflow). Open to new roles.",
+  path: "/",
+  type: "profile",
+};
+
+export const blogHead: PageHead = {
+  title: "Blog | Vivek Chauhan",
+  description: "Writing by Vivek Chauhan on databases, backend engineering and working with AI.",
+  path: "/blog/",
+  type: "website",
+  jsonLd: { "@context": "https://schema.org", "@type": "Blog", name: "Vivek Chauhan’s blog", url: SITE + "/blog/", author },
+};
+
+export function postHead(m: { slug: string; title: string; description: string; date: string; updated?: string; tags: string[] }): PageHead {
+  const path = `/blog/${m.slug}/`;
+  return {
+    title: `${m.title} | Vivek Chauhan`,
+    description: m.description,
+    path,
+    type: "article",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: m.title,
+      description: m.description,
+      datePublished: m.date,
+      dateModified: m.updated ?? m.date,
+      keywords: m.tags.join(", "),
+      url: SITE + path,
+      image: SITE + "/og.png",
+      author,
+    },
+  };
+}
+
+export function usePageHead(head: PageHead) {
+  useEffect(() => {
+    document.title = head.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", head.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", SITE + head.path);
+  }, [head.title, head.description, head.path]);
+}

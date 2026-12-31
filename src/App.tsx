@@ -1,5 +1,8 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import Mark from "./Mark";
+import { formatDate, posts } from "./blog";
+import { homeHead, usePageHead } from "./seo";
 import { education, experience, profile, projects, skills } from "./content";
 
 const ext = { rel: "noopener noreferrer" };
@@ -11,6 +14,7 @@ const NAV = [
   ["about", "About"],
   ["work", "Work"],
   ["projects", "Projects"],
+  ["writing", "Writing"],
   ["skills", "Skills"],
   ["education", "Education"],
   ["contact", "Contact"],
@@ -44,6 +48,7 @@ function useActiveSection() {
 
 export default function App() {
   const active = useActiveSection();
+  usePageHead(homeHead);
   return (
     <>
       <a className="skip-link" href="#main">
@@ -77,6 +82,7 @@ export default function App() {
             <li><a href={profile.emailHref}>Email</a></li>
             <li><a href={profile.linkedin} {...ext}>LinkedIn</a></li>
             <li><a href={profile.github} {...ext}>GitHub</a></li>
+            <li><Link to="/blog/">Blog</Link></li>
             <li><a href={profile.resume}>Résumé</a></li>
           </ul>
         </header>
@@ -98,6 +104,22 @@ export default function App() {
             {featured.map((p) => <ProjectRow key={p.title} project={p} />)}
             <h3 className="subhead">Earlier</h3>
             {earlier.map((p) => <ProjectRow key={p.title} project={p} />)}
+          </Section>
+
+          <Section id="writing" title="Writing">
+            {posts.slice(0, 3).map((p) => (
+              <Row key={p.slug} label={formatDate(p.date)}>
+                <h3>
+                  <Link to="/blog/$slug/" params={{ slug: p.slug }}>
+                    {p.title}
+                  </Link>
+                </h3>
+                <p className="detail">{p.readTime}</p>
+              </Row>
+            ))}
+            <p className="more">
+              <Link to="/blog/">All {posts.length} posts →</Link>
+            </p>
           </Section>
 
           <Section id="skills" title="Skills">

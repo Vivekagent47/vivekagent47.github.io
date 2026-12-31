@@ -1,8 +1,15 @@
+import { createBrowserHistory, RouterProvider } from "@tanstack/react-router";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "./styles.css";
-import App from "./App";
+import { createAppRouter } from "./router";
 
+const router = createAppRouter(createBrowserHistory(), { client: true });
 const root = document.getElementById("root")!;
-// prerendered build has element children; dev only has the <!--app--> comment
-if (root.firstElementChild) hydrateRoot(root, <App />);
-else createRoot(root).render(<App />);
+
+// Resolve the current route (and its lazy post body) before rendering, so the first
+// client render matches the prerendered HTML exactly.
+router.load().then(() => {
+  // prerendered build has element children; dev only has the <!--app--> comment
+  if (root.firstElementChild) hydrateRoot(root, <RouterProvider router={router} />);
+  else createRoot(root).render(<RouterProvider router={router} />);
+});

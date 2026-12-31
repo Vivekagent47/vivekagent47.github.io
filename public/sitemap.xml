@@ -2,6 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vivekchauhan.dev/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://vivekchauhan.dev/blog/</loc>
+    <lastmod>2026-09-23</lastmod>
+  </url>
+  <url>
+    <loc>https://vivekchauhan.dev/blog/inside-database-indexing-postgres-heaps-vs-mysql-clustered-b-trees/</loc>
+    <lastmod>2026-09-23</lastmod>
+  </url>
+  <url>
+    <loc>https://vivekchauhan.dev/blog/how-a-missing-index-on-a-20-billion-row-table-ruined-my-saturday/</loc>
+    <lastmod>2026-04-16</lastmod>
+  </url>
+  <url>
+    <loc>https://vivekchauhan.dev/blog/why-your-code-keeps-breaking-the-real-meaning-of-solid-principles/</loc>
+    <lastmod>2026-04-13</lastmod>
+  </url>
+  <url>
+    <loc>https://vivekchauhan.dev/blog/nobody-talks-about-maintenance-bugs-hide-for-8-years/</loc>
+    <lastmod>2026-03-25</lastmod>
+  </url>
+  <url>
+    <loc>https://vivekchauhan.dev/blog/is-claude-better-than-chatgpt-for-writing/</loc>
+    <lastmod>2026-02-17</lastmod>
   </url>
 </urlset>

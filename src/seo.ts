@@ -53,8 +53,13 @@ export function postHead(m: { slug: string; title: string; description: string; 
 
 export function usePageHead(head: PageHead) {
   useEffect(() => {
+    const url = SITE + head.path;
     document.title = head.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", head.description);
-    document.querySelector('link[rel="canonical"]')?.setAttribute("href", SITE + head.path);
-  }, [head.title, head.description, head.path]);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+    document.querySelector('meta[property="og:type"]')?.setAttribute("content", head.type);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", head.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", head.description);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+  }, [head.title, head.description, head.path, head.type]);
 }

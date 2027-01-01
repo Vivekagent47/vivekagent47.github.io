@@ -39,10 +39,17 @@ const postRoute = createRoute({
 
 const routeTree = rootRoute.addChildren([homeRoute, blogRoute, postRoute]);
 
-// scrollRestoration is client-only: on the server it injects a self-removing <script>,
-// which would also break hydration.
+// scrollRestoration and view transitions are client-only: on the server scrollRestoration
+// injects a self-removing <script>, which would break hydration.
 export function createAppRouter(history: RouterHistory, { client = false } = {}) {
-  return createRouter({ routeTree, history, trailingSlash: "always", scrollRestoration: client });
+  const canViewTransition = client && typeof document !== "undefined" && "startViewTransition" in document;
+  return createRouter({
+    routeTree,
+    history,
+    trailingSlash: "always",
+    scrollRestoration: client,
+    defaultViewTransition: canViewTransition,
+  });
 }
 
 declare module "@tanstack/react-router" {

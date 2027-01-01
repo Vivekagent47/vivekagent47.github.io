@@ -1,16 +1,40 @@
 export type Link = { label: string; href: string };
-export type Job = { role: string; company: string; period: string; location: string; bullets: string[]; intern?: boolean };
-export type Project = { title: string; blurb: string; stack: string[]; links: Link[]; featured?: boolean };
+export type Bullet = string | { lead: string; text: string };
+export type Highlight = { value: string; label: string };
+export type Job = {
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  bullets: Bullet[];
+  stack?: string[];
+  intern?: boolean;
+};
+export type Project = {
+  title: string;
+  period?: string;
+  blurb: string;
+  stack: string[];
+  links: Link[];
+  featured?: boolean;
+};
 
 export const profile = {
   name: "Vivek Chauhan",
-  title: "AI, backend & data engineer",
-  location: "Gurugram, India",
+  title: "Full-stack, data & AI engineer",
+  location: "India",
+  status: "Open to full-stack, data & AI roles · India, remote, or worldwide (visa sponsorship)",
   about: [
-    "I’m a software engineer with nearly five years of experience building AI agents, backend systems and data pipelines. At Streamingo.ai I work as a forward-deployed engineer: I sit with client teams, work out the problem they actually have, and build the solution with them.",
-    "Most of my recent work is AI in production: agents built with LangGraph, an MCP server that brings our product into Claude and ChatGPT, and the data pipelines behind them. Before that I built a marketing CRM used by about 10,000 businesses at Chatdaddy, and product analytics at Console. On the side I build open-source tools, including dstream, a webhook gateway in Go.",
-    "Debugging is my strongest skill. I trace problems to the root cause instead of patching symptoms. I build with Claude Code every day and review every change before it ships.",
+    "I’m a software engineer with nearly five years of experience. I build full products: React and TypeScript UIs, backend APIs, data pipelines, and AI agents that run in production.",
+    "At Streamingo.ai, I sit with client teams and build the AI tools they need: MCP integrations for Claude and ChatGPT, LangGraph agent workflows, and the BigQuery pipelines behind them. Before that, I built a marketing CRM and visual journey builder used by about 10,000 businesses at Chatdaddy, and analytics dashboards at Console.",
+    "Debugging is my strongest skill. I trace problems to the root cause instead of patching symptoms. On the side, I build open-source tools, including dstream, a webhook gateway in Go.",
   ],
+  highlights: [
+    { value: "~5 yrs", label: "Full-stack, data & AI" },
+    { value: "80%", label: "Data infra cost cut" },
+    { value: "<1s", label: "API latency on ~1B rows" },
+    { value: "10K+", label: "Businesses on CRM & UI" },
+  ] satisfies Highlight[],
   resume: "/resume.pdf",
   email: "vivekc0679@gmail.com",
   emailHref: "mailto:vivekc0679@gmail.com",
@@ -22,36 +46,85 @@ export const experience: Job[] = [
   {
     role: "Software Engineer, AI & forward-deployed",
     company: "Streamingo.ai",
-    period: "2025 – now",
+    period: "Jan 2025 – now",
     location: "Bangalore, India",
     bullets: [
-      "Built and shipped an MCP (Model Context Protocol) server that brings Streamingo’s video and image anonymization into Claude and ChatGPT as a Claude plugin and an OpenAI app, live with active users.",
-      "Working with client teams as a forward-deployed engineer, built a LangChain and LangGraph agent system that automates proof-of-concept model creation: data gathering, human-in-the-loop labelling, and model fine-tuning.",
-      "Cut data infrastructure cost by 80% with a real-time MongoDB-to-BigQuery pipeline (Airbyte, Airflow, dbt) that turns raw and LLM output into data models powering customer analytics dashboards.",
-      "Built end-to-end software for an AI video analytics platform that analyses human behaviour in video, reducing manual processing time by 40%.",
+      {
+        lead: "Cut data infrastructure cost by 80%",
+        text: "with a real-time MongoDB-to-BigQuery pipeline (Airbyte, Airflow, dbt) that turns raw and LLM output into structured tables for analytics.",
+      },
+      {
+        lead: "Kept API responses under 1 second",
+        text: "for interactive dashboards with client, date-range, and demographic filters, KPIs, and configurable metrics, querying about 1B BigQuery rows per project.",
+      },
+      {
+        lead: "Shipped Claude & ChatGPT integrations",
+        text: "with an MCP server that brings Streamingo’s video and image anonymization into both apps as a plugin. Both are live with active users.",
+      },
+      {
+        lead: "Automated PoC model creation",
+        text: "with a LangChain and LangGraph agent system that gathers training data, runs human-in-the-loop labeling, and fine-tunes models.",
+      },
+      {
+        lead: "Built production Python services",
+        text: "using FastAPI on AWS (RDS PostgreSQL, EC2), with Celery workers and RabbitMQ handling background processing.",
+      },
+      {
+        lead: "Built an AI video analytics platform",
+        text: "that analyzes human behavior in video, reducing manual processing time by 40%.",
+      },
+      {
+        lead: "Mentor junior developers",
+        text: "through code reviews, onboarding, and guided debugging.",
+      },
     ],
+    stack: ["Python", "FastAPI", "LangChain", "LangGraph", "MCP", "BigQuery", "Airflow", "dbt", "Airbyte", "PostgreSQL", "Celery", "RabbitMQ", "AWS"],
   },
   {
     role: "Full-Stack Developer",
     company: "Chatdaddy",
-    period: "2023 – 2024",
+    period: "Jul 2023 – Dec 2024",
     location: "Hong Kong (Remote)",
     bullets: [
-      "Built a marketing CRM and visual journey builder (triggers, conditions, actions) in TypeScript, Node.js and React, used by about 10,000 businesses.",
-      "Delivered omnichannel marketing automation with customer segmentation across WhatsApp, email, SMS, Instagram and Messenger, sending about 100K messages a day.",
-      "Added WhatsApp-style full-text message search to the customer support chat app using Elasticsearch.",
+      {
+        lead: "Built a visual journey builder & marketing CRM",
+        text: "(triggers, conditions, actions) in React, TypeScript, and Node.js, used by about 10,000 businesses.",
+      },
+      {
+        lead: "Supported ~100K messages a day",
+        text: "with customer segmentation across WhatsApp (90%), email, SMS, Instagram, and Messenger.",
+      },
+      {
+        lead: "Added WhatsApp-style message search",
+        text: "to the customer-support chat app using Elasticsearch.",
+      },
+      {
+        lead: "Debugged production issues",
+        text: "in the CRM and journey builder down to their root causes and shipped the fixes.",
+      },
     ],
+    stack: ["React", "TypeScript", "Node.js", "Elasticsearch"],
   },
   {
     role: "Full-Stack Developer",
     company: "Console",
-    period: "2022 – 2023",
+    period: "Apr 2022 – Jun 2023",
     location: "Gurugram, India",
     bullets: [
-      "Built a Mixpanel-style product analytics system in ClickHouse, ingesting about 50K events a day from Shopify and WooCommerce stores, with dashboards that filter users by behaviour.",
-      "Integrated the WhatsApp Business and Facebook APIs, raising customer engagement by 20%.",
-      "Built e-commerce analytics on Shopify and third-party API traffic.",
+      {
+        lead: "Built a Mixpanel-style analytics dashboard",
+        text: "ingesting ~50K events/day from Shopify and WooCommerce stores into ClickHouse to track user behavior, top searches, and clicks.",
+      },
+      {
+        lead: "Mapped anonymous events to identified users",
+        text: "at login or offer claim, so clients could run targeted marketing.",
+      },
+      {
+        lead: "Raised customer engagement by 20%",
+        text: "by integrating the WhatsApp Business and Facebook APIs.",
+      },
     ],
+    stack: ["ClickHouse", "Shopify", "WooCommerce", "WhatsApp API", "Facebook API"],
   },
   {
     role: "Front-end Developer Intern",
@@ -74,51 +147,54 @@ export const experience: Job[] = [
 export const projects: Project[] = [
   {
     title: "dstream",
+    period: "2026 – now",
     featured: true,
     blurb:
-      "Open-source webhook gateway in Go that sustained 1,000 req/s on a single laptop, using a Lua-atomic Redis queue for fair, at-least-once delivery per tenant. Rate limits, retries with dead-lettering, CEL filters, RBAC, and OIDC SSO make it safe for multi-tenant use.",
+      "Open-source webhook gateway for multi-tenant SaaS apps, sustaining 1,000 req/s on a single M1 Pro laptop in Docker with a Lua-atomic Redis queue. Includes rate limits, retries with dead-lettering, CEL filters, JavaScript transforms, SSRF guards, RBAC, OIDC SSO, and usage quotas, plus 41K lines of tests, OpenTelemetry and Prometheus observability, and a Helm chart.",
     stack: ["Go", "PostgreSQL", "Redis", "React", "Kubernetes"],
-    links: [{ label: "Source", href: "https://github.com/vivekagent47/dstream" }],
+    links: [{ label: "GitHub source", href: "https://github.com/vivekagent47/dstream" }],
   },
   {
     title: "Batwara",
+    period: "2026 – now",
     featured: true,
     blurb:
-      "Open-source expense-splitting app with group and friend ledgers, four split modes, and money stored in integer minor units to avoid rounding errors. Its settlement engine applies payments to the oldest balances first, with auditable allocations.",
+      "Open-source expense-splitting app (like Splitwise) with group and friend ledgers and four split modes: equal, exact, percentage, and shares. Money is stored in integer minor units to avoid rounding errors, and settlements pay down the oldest balances first with auditable allocations.",
     stack: ["TypeScript", "TanStack Start", "Drizzle ORM", "PostgreSQL"],
-    links: [{ label: "Source", href: "https://github.com/vivekagent47/batwara" }],
+    links: [{ label: "GitHub source", href: "https://github.com/vivekagent47/batwara" }],
   },
   {
     title: "Lusor Pinterest skill",
+    period: "2026",
     featured: true,
     blurb:
-      "Agent skill for Lusor’s open-source phone-automation agent: navigation, search, save, share and comment flows for Pinterest on a real Android phone, with 4/4 passing agent runs and documented failure modes. Merged upstream.",
+      "Agent skill for Lusor’s open-source phone-automation agent, merged upstream. Covers navigation, search, save, share, and comment flows for Pinterest on a real Android phone, with 4/4 passing runs and documented failure modes.",
     stack: ["Lusor", "Android", "AI agents"],
-    links: [{ label: "PR", href: "https://github.com/lusor-ai/lusor/pull/104" }],
+    links: [{ label: "Merged PR", href: "https://github.com/lusor-ai/lusor/pull/104" }],
   },
   {
     title: "Discount Cup",
     blurb:
-      "Dynamic pricing that adjusts discounts to the purchasing power of each customer’s country, with customizable promo banners for storefronts.",
+      "Dynamic storefront pricing that adjusts discounts to each customer’s country purchasing power, with customizable promo banners.",
     stack: ["Next.js", "Tailwind CSS", "REST API", "PostgreSQL"],
-    links: [{ label: "Source", href: "https://github.com/Vivekagent47/discount-cup" }],
+    links: [{ label: "GitHub source", href: "https://github.com/Vivekagent47/discount-cup" }],
   },
   {
     title: "Coviz",
     blurb: "COVID-19 tracker with real-time case updates and interactive visualizations of global and local trends.",
     stack: ["React", "Redux", "D3.js"],
-    links: [{ label: "Source", href: "https://github.com/Vivekagent47/coviz" }],
+    links: [{ label: "GitHub source", href: "https://github.com/Vivekagent47/coviz" }],
   },
 ];
 
 export const skills: { group: string; items: string }[] = [
-  { group: "Languages", items: "Python, Go, TypeScript, JavaScript, SQL" },
-  { group: "Backend", items: "FastAPI, Django, Node.js, NestJS, Express.js, Celery, RabbitMQ, REST APIs, Microservices" },
-  { group: "Data", items: "PostgreSQL, MongoDB, Redis, Kafka, BigQuery, ClickHouse, Elasticsearch, Airflow, dbt, Airbyte" },
-  { group: "Cloud & DevOps", items: "AWS (EC2, RDS, S3, Lambda, ECS), GCP, Docker, Kubernetes, Helm, GitHub Actions" },
+  { group: "Languages", items: "TypeScript, JavaScript, Python, Go, SQL" },
+  { group: "Frontend", items: "React, Next.js, TanStack Start, TanStack Query, Tailwind CSS, HTML/CSS, Accessibility (WCAG), GraphQL, Angular, Vue.js" },
+  { group: "Backend", items: "FastAPI, Node.js, NestJS, Express.js, Django, Celery, RabbitMQ, REST APIs, Microservices" },
+  { group: "Data & pipelines", items: "PostgreSQL, BigQuery, ClickHouse, Redis, MongoDB, Elasticsearch, Kafka, Airflow, dbt, Airbyte" },
   { group: "AI", items: "LangChain, LangGraph, MCP, RAG, AI Agents, Claude Code" },
-  { group: "AI evals", items: "Langfuse, LangSmith — evals, tracing and monitoring for LLM apps" },
-  { group: "Frontend", items: "React, Next.js, TypeScript, GraphQL, TanStack Query, Angular, Vue.js" },
+  { group: "Cloud & DevOps", items: "AWS (EC2, RDS, S3, Lambda, ECS), GCP, Docker, Kubernetes, Helm, GitHub Actions" },
+  { group: "AI evals", items: "Langfuse, LangSmith (evals, tracing, and monitoring for LLM apps)" },
 ];
 
 export const education = {

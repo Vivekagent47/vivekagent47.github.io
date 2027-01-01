@@ -73,7 +73,7 @@ export default function App() {
           </div>
           <p className="status">
             <span className="dot" aria-hidden="true" />
-            <span>Open to new roles · {profile.location}</span>
+            <span>{profile.status}</span>
           </p>
           <nav aria-label="Sections">
             <ul>
@@ -87,17 +87,26 @@ export default function App() {
             </ul>
           </nav>
           <ul className="links" aria-label="Contact and profiles">
-            <li><a href={profile.emailHref}>Email</a></li>
+            <li><a className="link-cta" href={profile.emailHref}>Email</a></li>
             <li><a href={profile.linkedin} {...ext}>LinkedIn</a></li>
             <li><a href={profile.github} {...ext}>GitHub</a></li>
             <li><Link to="/blog/">Blog</Link></li>
-            <li><a href={profile.resume}>Résumé</a></li>
+            <li><a className="link-cta" href={profile.resume}>Résumé</a></li>
           </ul>
         </header>
 
         <main id="main" tabIndex={-1}>
           <Section id="about" title="About">
-            {profile.about.map((para) => (
+            <p className="intro">{profile.about[0]}</p>
+            <dl className="highlights" aria-label="Career highlights">
+              {profile.highlights.map((h) => (
+                <div key={h.label}>
+                  <dt>{h.label}</dt>
+                  <dd>{h.value}</dd>
+                </div>
+              ))}
+            </dl>
+            {profile.about.slice(1).map((para) => (
               <p key={para}>{para}</p>
             ))}
           </Section>
@@ -122,7 +131,8 @@ export default function App() {
                     {p.title}
                   </Link>
                 </h3>
-                <p className="detail">{p.readTime}</p>
+                <p className="detail writing-desc">{p.description}</p>
+                <p className="stack">{p.readTime}</p>
               </Row>
             ))}
             <p className="more">
@@ -149,10 +159,11 @@ export default function App() {
 
           <Section id="contact" title="Contact">
             <p>
-              I’m open to AI, backend and data engineering roles. The fastest way to reach me is{" "}
+              I’m based in India and looking for full-stack, frontend, backend, data, or AI roles. Remote works, and I’m open to relocating anywhere with visa sponsorship. Email is fastest:{" "}
               <a href={profile.emailHref}>{profile.email}</a>, or message me on{" "}
               <a href={profile.linkedin} {...ext}>LinkedIn</a>. My code is on{" "}
-              <a href={profile.github} {...ext}>GitHub</a>.
+              <a href={profile.github} {...ext}>GitHub</a>, and here’s my{" "}
+              <a href={profile.resume}>résumé (PDF)</a>.
             </p>
           </Section>
 
@@ -190,26 +201,38 @@ function JobRow({ job }: { job: (typeof experience)[number] }) {
         {job.company} <span className="muted">· {job.role}</span>
       </h3>
       <ul className="bullets">
-        {job.bullets.map((b) => (
-          <li key={b}>{b}</li>
-        ))}
+        {job.bullets.map((b) =>
+          typeof b === "string" ? (
+            <li key={b}>{b}</li>
+          ) : (
+            <li key={b.lead}>
+              <strong className="lead">{b.lead}</strong> {b.text}
+            </li>
+          ),
+        )}
       </ul>
+      {job.stack && <p className="stack">{job.stack.join(" · ")}</p>}
     </Row>
   );
 }
 
 function ProjectRow({ project: p }: { project: (typeof projects)[number] }) {
-  const link = p.links[0];
   return (
     <div className="row">
-      <h3 className="label">
-        <a href={link.href} {...ext}>
-          {p.title}&nbsp;<span aria-hidden="true">↗</span>
-        </a>
-      </h3>
+      <div className="label-col">
+        <h3 className="label">{p.title}</h3>
+        {p.period && <p className="label period">{p.period}</p>}
+      </div>
       <div>
         <p>{p.blurb}</p>
         <p className="stack">{p.stack.join(" · ")}</p>
+        <p className="proj-links">
+          {p.links.map((l) => (
+            <a key={l.href} href={l.href} aria-label={`${l.label} for ${p.title}`} {...ext}>
+              {l.label}&nbsp;<span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </p>
       </div>
     </div>
   );

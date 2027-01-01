@@ -321,6 +321,11 @@ nav a[aria-current]::before {
   text-decoration: underline;
 }
 
+.links .link-cta {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 @media (pointer: coarse) {
   .links a {
     display: inline-block;
@@ -404,6 +409,66 @@ p.label {
   margin-top: 0.4rem;
   font: 0.8rem/1.6 var(--mono);
   color: var(--muted);
+}
+
+.intro {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 2rem;
+  margin: 1.75rem 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.highlights div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.15rem;
+}
+
+.highlights dd {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.highlights dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.bullets .lead {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.label-col .period {
+  font-size: 0.8rem;
+  margin-top: 0.1rem;
+}
+
+.proj-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.writing-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 footer {

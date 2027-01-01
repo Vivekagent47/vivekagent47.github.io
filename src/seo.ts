@@ -14,9 +14,9 @@ export type PageHead = {
 };
 
 export const homeHead: PageHead = {
-  title: "Vivek Chauhan, AI Engineer & Backend Developer | Gurugram",
+  title: "Vivek Chauhan — Full-stack, Data & AI Engineer",
   description:
-    "Software engineer in Gurugram building AI agents (LangGraph, MCP), backend systems and real-time data pipelines (BigQuery, Airflow). Open to new roles.",
+    "Software engineer (~5 years) based in India building full-stack products (React, TypeScript, Python, Go), data pipelines (BigQuery, Airflow, dbt) and production AI (LangGraph, MCP). Open to remote and visa-sponsored roles worldwide.",
   path: "/",
   type: "profile",
 };

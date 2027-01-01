@@ -21,11 +21,15 @@ const NAV = [
 ] as const;
 
 // Active nav item = last section whose top has passed 30% of the viewport
-// (or the last section once the page is scrolled to the bottom).
+// (or the last section once scrolled to the bottom). Driven via rAF-throttled
+// scroll/resize so short bottom sections (Education, Contact) highlight reliably
+// without needing a large bottom spacer, and visual + aria-current never diverge.
 function useActiveSection() {
   const [active, setActive] = useState<string>("about");
   useEffect(() => {
+    let rafId = 0;
     const update = () => {
+      rafId = 0;
       const line = window.innerHeight * 0.3;
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       let current: string = NAV[0][0];
@@ -35,12 +39,16 @@ function useActiveSection() {
       }
       setActive(atBottom ? NAV[NAV.length - 1][0] : current);
     };
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
     update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, []);
   return active;
@@ -159,7 +167,7 @@ export default function App() {
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`}>
+    <section id={id} tabIndex={-1}>
       <h2 id={`${id}-h`}>{title}</h2>
       {children}
     </section>

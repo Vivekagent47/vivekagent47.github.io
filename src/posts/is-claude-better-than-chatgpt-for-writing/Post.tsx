@@ -65,10 +65,11 @@ export default function Post() {
       <p>ChatGPT's interface has always had a slightly utilitarian, dashboard-like quality to it. Claude feels more like a conversation with a sharp colleague. It's cleaner, less cluttered, and — critically — it doesn't make you feel like you're operating machinery. That feeling compounds over months of daily use. The tool you reach for first is the one that feels most natural to open, and that preference shapes your output.</p>
       <hr />
       <h2>The Honest Summary</h2>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="claude-vs-chatgpt-caption">
         <table>
+          <caption id="claude-vs-chatgpt-caption">Comparison of Claude and ChatGPT across writing and coding tasks</caption>
           <thead>
-            <tr><th>Task</th><th>Winner</th><th>Notes</th></tr>
+            <tr><th scope="col">Task</th><th scope="col">Winner</th><th scope="col">Notes</th></tr>
           </thead>
           <tbody>
             <tr><td>{"Writing emails & cold outreach"}</td><td><strong>Claude</strong></td><td>More human, less corporate</td></tr>

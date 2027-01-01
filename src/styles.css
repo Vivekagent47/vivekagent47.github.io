@@ -1,21 +1,64 @@
 :root {
   color-scheme: light dark;
-  --bg: #f7f3e8;
-  --ink: #1f1d1a;
-  --muted: #5d5850;
-  --rule: #e2dccc;
-  --accent: #a3245e;
+  --bg-light: #f7f3e8;
+  --bg-dark: #1a1816;
+  --ink-light: #1f1d1a;
+  --ink-dark: #ece7dd;
+  --muted-light: #5d5850;
+  --muted-dark: #a39d92;
+  --rule-light: #e2dccc;
+  --rule-dark: #2f2c28;
+  --accent-light: #a3245e;
+  --accent-dark: #f08cb8;
+  --dot-halo-light: rgba(163, 36, 94, 0.22);
+  --dot-halo-dark: rgba(240, 140, 184, 0.22);
+  --callout-bg-light: rgba(163, 36, 94, 0.08);
+  --callout-bg-dark: rgba(240, 140, 184, 0.08);
+  --scrollbar-thumb-light: #736d63;
+  --scrollbar-thumb-dark: #8a847a;
+  --scrollbar-track-light: #ece7da;
+  --scrollbar-track-dark: #22201d;
+
+  --bg: var(--bg-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --rule: var(--rule-light);
+  --accent: var(--accent-light);
+  --dot-halo: var(--dot-halo-light);
+  --callout-bg: var(--callout-bg-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+  --scrollbar-track: var(--scrollbar-track-light);
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1a1816;
-    --ink: #ece7dd;
-    --muted: #a39d92;
-    --rule: #2f2c28;
-    --accent: #f08cb8;
+    --bg: var(--bg-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --rule: var(--rule-dark);
+    --accent: var(--accent-dark);
+    --dot-halo: var(--dot-halo-dark);
+    --callout-bg: var(--callout-bg-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --rule: light-dark(var(--rule-light), var(--rule-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --dot-halo: light-dark(var(--dot-halo-light), var(--dot-halo-dark));
+    --callout-bg: light-dark(var(--callout-bg-light), var(--callout-bg-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
   }
 }
 
@@ -32,6 +75,14 @@ html {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
@@ -74,14 +125,15 @@ a:hover {
   border-radius: 2px;
 }
 
-main:focus {
+main:focus,
+section:focus {
   outline: none;
 }
 
 .skip-link {
   position: absolute;
   z-index: 1;
-  left: 1rem;
+  inset-inline-start: 1rem;
   top: -4rem;
   padding: 0.5rem 0.75rem;
   background: var(--ink);
@@ -107,7 +159,7 @@ main:focus {
   padding: 4rem 0 3.5rem;
 }
 
-main {
+.page main {
   padding-bottom: 4rem;
 }
 
@@ -124,13 +176,13 @@ main {
     top: 0;
     align-self: start;
     max-height: 100vh;
+    max-block-size: 100dvh;
     padding: 6rem 0;
   }
 
-  main {
+  .page main {
     padding-top: 6rem;
-    /* room for the last short sections to reach the nav highlight line */
-    padding-bottom: 45vh;
+    padding-bottom: 6rem;
   }
 
   /* the side panel already introduces the page; align the first paragraph with the name */
@@ -138,7 +190,11 @@ main {
     position: absolute;
     width: 1px;
     height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
     overflow: hidden;
+    white-space: nowrap;
     clip-path: inset(50%);
   }
 }
@@ -187,6 +243,7 @@ h1 {
   height: 0.5rem;
   border-radius: 50%;
   background: var(--accent);
+  box-shadow: 0 0 0 3px var(--dot-halo);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
@@ -222,8 +279,7 @@ nav a {
 nav a::before {
   content: "";
   width: 1.75rem;
-  height: 1px;
-  background: currentColor;
+  border-block-start: 1px solid currentColor;
   opacity: 0.6;
 }
 
@@ -265,6 +321,13 @@ nav a[aria-current]::before {
   text-decoration: underline;
 }
 
+@media (pointer: coarse) {
+  .links a {
+    display: inline-block;
+    padding-block: 0.35rem;
+  }
+}
+
 @media (min-width: 64rem) {
   .links {
     margin-top: 3.5rem;
@@ -274,6 +337,20 @@ nav a[aria-current]::before {
 /* Content */
 section + section {
   margin-top: 5rem;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+section p,
+.bullets li,
+.prose p,
+.prose blockquote,
+.prose li {
+  text-wrap: pretty;
 }
 
 h2 {
@@ -359,12 +436,12 @@ a[href^="mailto:"] {
 /* job highlights: real list, small accent bullet */
 .bullets {
   margin: 0.5rem 0 0;
-  padding-left: 1.1rem;
+  padding-inline-start: 1.1rem;
   color: var(--muted);
 }
 
 .bullets li {
-  padding-left: 0.3rem;
+  padding-inline-start: 0.3rem;
 }
 
 .bullets li + li {
@@ -384,7 +461,11 @@ a[href^="mailto:"] {
 .blog {
   max-width: 44rem;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1.25rem 4rem;
+}
+
+.blog footer {
+  margin-top: 4rem;
 }
 
 .blog-top {
@@ -474,7 +555,7 @@ a[href^="mailto:"] {
 
 .prose ul,
 .prose ol {
-  padding-left: 1.4rem;
+  padding-inline-start: 1.4rem;
 }
 
 .prose li + li {
@@ -498,10 +579,9 @@ a[href^="mailto:"] {
 }
 
 .prose blockquote {
-  margin-left: 0;
-  margin-right: 0;
-  padding-left: 1rem;
-  border-left: 3px solid var(--accent);
+  margin-inline: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--accent);
   color: var(--muted);
 }
 
@@ -541,12 +621,20 @@ a[href^="mailto:"] {
 .prose td {
   padding: 0.5rem 0.75rem;
   border-bottom: 1px solid var(--rule);
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 
 .prose th {
   font-weight: 650;
+  text-wrap: balance;
+}
+
+.prose caption {
+  margin-block-end: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: start;
 }
 
 .prose img {
@@ -556,8 +644,10 @@ a[href^="mailto:"] {
 
 .callout {
   padding: 0.9rem 1.1rem;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 6px 6px 0;
+  border-inline-start: 3px solid var(--accent);
+  border-start-end-radius: 6px;
+  border-end-end-radius: 6px;
+  background: var(--callout-bg);
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
